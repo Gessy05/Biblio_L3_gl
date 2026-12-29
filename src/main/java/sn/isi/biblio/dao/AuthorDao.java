@@ -2,6 +2,9 @@ package sn.isi.biblio.dao;
 
 import sn.isi.biblio.model.Author;
 
-public interface AuthorDao extends GenericDao<Author> {
+import java.util.List;
 
+public interface AuthorDao extends GenericDao<Author> {
+    List<Author> getAllByName(String name);
+    int countBooks(int authorId);
 }

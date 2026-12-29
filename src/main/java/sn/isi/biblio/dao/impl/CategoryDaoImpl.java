@@ -1,6 +1,6 @@
 package sn.isi.biblio.dao.impl;
 
-import sn.isi.biblio.config.DatabaseConnection;
+import sn.isi.biblio.config.Constants;
 import sn.isi.biblio.dao.CategoryDao;
 import sn.isi.biblio.model.Category;
 
@@ -15,7 +15,7 @@ public class CategoryDaoImpl implements CategoryDao {
     @Override
     public Category create(Category category) {
         String sql = "INSERT INTO category (label) VALUES (?)";
-        try (Connection cx = DatabaseConnection.getConnection();
+        try (Connection cx = Constants.getConnection();
              PreparedStatement ps = cx.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS))
         {
             ps.setString(1, category.getLabel());
