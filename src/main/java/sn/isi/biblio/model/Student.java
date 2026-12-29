@@ -1,12 +1,11 @@
 package sn.isi.biblio.model;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 
 @ToString
 @Setter
 @Getter
+@NoArgsConstructor
+@AllArgsConstructor
 @Builder
 public class Student {
     private int id;
@@ -16,6 +15,5 @@ public class Student {
     private String email;
     private String program;
     private String level;
-
 
 }
